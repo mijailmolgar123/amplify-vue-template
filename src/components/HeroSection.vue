@@ -3,9 +3,9 @@
     <div class="hero-shade" aria-hidden="true"></div>
     <div class="container hero-inner">
       <div class="hero-copy">
-        <p class="hero-eyebrow">ABASTECIMIENTO B2B PARA OPERACIONES</p>
-        <h1>Resolvemos requerimientos para tu operación.</h1>
-        <p class="hero-description">Gestionamos EPP, ropa de trabajo, herramientas, equipos e insumos. Buscamos alternativas y consolidamos tu compra en una sola atención.</p>
+        <p class="hero-eyebrow">VENTA AL POR MAYOR Y MENOR</p>
+        <h1>EPP y abastecimiento industrial.</h1>
+        <p class="hero-description">Vendemos equipos de protección personal (EPP), ropa de trabajo, calzado, herramientas e insumos industriales a empresas y particulares. Cotiza por unidad o envíanos tu lista de compra.</p>
         <div class="hero-actions">
           <button class="btn btn-pill btn-pill-primary" type="button" @click="openManualRequest()">
             Enviar mi requerimiento
@@ -38,7 +38,7 @@ const { openManualRequest } = useQuoteCart()
 </script>
 
 <style scoped>
-.hero-section { position: relative; min-height: calc(100svh - 82px); display: flex; align-items: center; overflow: hidden; color: #fff; background: url('@/assets/fondo-clean.png') 42% center / cover no-repeat; }
+.hero-section { position: relative; min-height: calc(100svh - 82px); display: flex; align-items: center; overflow: hidden; color: #fff; background: url('@/assets/fondo-clean.jpg') 42% center / cover no-repeat; }
 .hero-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(3,24,15,.78) 0%, rgba(3,24,15,.58) 42%, rgba(3,24,15,.22) 74%, rgba(3,24,15,.08) 100%), linear-gradient(0deg, rgba(3,24,15,.36), transparent 48%); }
 .hero-inner { position: relative; z-index: 1; }
 .hero-copy { max-width: 780px; padding: 4.5rem 0 5.5rem; animation: hero-rise .65s ease both; }

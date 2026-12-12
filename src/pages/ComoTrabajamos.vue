@@ -3,7 +3,7 @@
     <section class="workflow-hero">
       <div class="container">
         <p class="section-kicker">CÓMO TRABAJAMOS</p>
-        <h1>Convertimos información dispersa en un requerimiento cotizable.</h1>
+        <h1>Cómo solicitar una cotización industrial</h1>
         <p>Puedes comenzar con productos exactos o con una necesidad todavía abierta. El proceso organiza la información técnica y comercial antes de la propuesta.</p>
       </div>
     </section>
@@ -28,6 +28,22 @@
         <ul>
           <li v-for="input in inputs" :key="input"><i class="fa-solid fa-check" aria-hidden="true"></i>{{ input }}</li>
         </ul>
+      </div>
+    </section>
+
+    <section class="workflow-faq">
+      <div class="container">
+        <h2>Preguntas frecuentes sobre cotizaciones</h2>
+        <dl>
+          <dt>¿Puedo comprar por unidad o por volumen?</dt>
+          <dd>Sí. Atendemos a empresas y particulares, al por mayor y menor. Indica la cantidad que necesitas para cotizar.</dd>
+          <dt>¿Puedo cotizar un producto que no figura en el catálogo?</dt>
+          <dd>Sí. Comparte una descripción, foto, código o ficha técnica. Buscamos referencias que se ajusten a tu solicitud y revisamos equivalentes si los autorizas.</dd>
+          <dt>¿Puedo incluir varios productos en el mismo requerimiento?</dt>
+          <dd>Sí. Puedes combinar referencias del catálogo con partidas manuales. Agrupamos las partidas en una sola propuesta para que tu equipo de compras pueda revisarla.</dd>
+          <dt>¿Cuándo se confirman la disponibilidad y la entrega?</dt>
+          <dd>Confirmamos la disponibilidad, el destino y las condiciones de despacho durante la cotización. Indica dónde y para cuándo necesitas el pedido al <RouterLink to="/contacto">enviar tu requerimiento</RouterLink>.</dd>
+        </dl>
       </div>
     </section>
 
@@ -56,6 +72,11 @@ const inputs = ['Descripción o aplicación', 'Código, modelo o marca', 'Cantid
 </script>
 
 <style scoped>
+.workflow-faq { padding: clamp(3rem, 7vw, 5rem) 0; }
+.workflow-faq dl { max-width: 760px; margin: 1.5rem 0 0; }
+.workflow-faq dt { margin-top: 1.1rem; }
+.workflow-faq dd { margin: .35rem 0 0; }
+
 .workflow-page { color: var(--brand-ink); background: var(--brand-ivory); }
 .workflow-hero { padding: clamp(5rem, 10vw, 9rem) 0; color: #fff; background: var(--brand-forest-deep); }
 .workflow-hero .section-kicker { color: var(--brand-yellow); }

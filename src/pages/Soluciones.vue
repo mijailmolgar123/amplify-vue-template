@@ -77,7 +77,7 @@ const sectors = ['Minería', 'Construcción', 'Mantenimiento', 'Industria', 'Con
 
 <style scoped>
 .solutions-page { color: var(--brand-ink); background: #fff; }
-.solutions-hero { padding: clamp(5rem, 10vw, 9rem) 0; color: #fff; background: linear-gradient(105deg, rgba(4,29,19,.98), rgba(4,29,19,.74)), url('@/assets/fondo-clean.png') center / cover; }
+.solutions-hero { padding: clamp(5rem, 10vw, 9rem) 0; color: #fff; background: linear-gradient(105deg, rgba(4,29,19,.98), rgba(4,29,19,.74)), url('@/assets/fondo-clean.jpg') center / cover; }
 .solutions-hero__inner { max-width: 1050px; margin-left: max(0px, calc((100vw - 1320px) / 2)); }
 .solutions-hero .section-kicker { color: var(--brand-yellow); }
 .solutions-hero h1 { max-width: 1000px; margin: .55rem 0 1.2rem; color: #fff; font-family: var(--font-display); font-size: clamp(2.6rem, 6vw, 5.4rem); font-weight: 400; line-height: 1.02; text-wrap: balance; }

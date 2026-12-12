@@ -6,7 +6,7 @@
           <p class="section-kicker">SEGURIMAX PERÚ</p>
           <h1>Un aliado para resolver requerimientos operativos.</h1>
           <p>
-            Especializados en seguridad industrial y preparados para gestionar equipamiento, herramientas e insumos en una sola atención.
+            Vendemos EPP, ropa de trabajo, calzado, herramientas e insumos industriales al por mayor y menor. Atendemos compras por unidad y consolidamos listas para empresas.
           </p>
           <div class="empresa-actions">
             <RouterLink to="/soluciones" class="btn btn-pill btn-pill-primary">Ver soluciones</RouterLink>
@@ -116,9 +116,9 @@ const serviceSteps = [
 ]
 
 const mainLines = [
-  { id: 'epp', title: 'Protección personal', text: 'Cabeza, manos, respiración, vista y oído.', icon: 'fa-solid fa-helmet-safety', to: { path: '/productos', query: { categoria: 'epps' } } },
-  { id: 'ropa', title: 'Ropa industrial', text: 'Prendas para campo y alta visibilidad.', icon: 'fa-solid fa-shirt', to: { path: '/productos', query: { categoria: 'ropa-industrial' } } },
-  { id: 'colectiva', title: 'Protección colectiva', text: 'Señalización y control de áreas.', icon: 'fa-solid fa-road-barrier', to: { path: '/productos', query: { categoria: 'epcs' } } },
+  { id: 'epp', title: 'Protección personal', text: 'Cabeza, manos, respiración, vista y oído.', icon: 'fa-solid fa-helmet-safety', to: '/productos/categoria/epp' },
+  { id: 'ropa', title: 'Ropa industrial', text: 'Prendas para campo y alta visibilidad.', icon: 'fa-solid fa-shirt', to: '/productos/categoria/ropa-industrial' },
+  { id: 'colectiva', title: 'Protección colectiva', text: 'Señalización y control de áreas.', icon: 'fa-solid fa-road-barrier', to: '/productos/categoria/proteccion-colectiva' },
   { id: 'especiales', title: 'Productos especiales', text: 'Búsqueda por código, ficha o aplicación.', icon: 'fa-solid fa-magnifying-glass-plus', to: '/soluciones#especiales' },
 ]
 
@@ -130,7 +130,7 @@ const documents = [
 
 <style scoped>
 .empresa-page { color: var(--brand-ink); background: #fff; }
-.empresa-hero { padding: clamp(4.5rem, 9vw, 8.5rem) 0; color: #fff; background: linear-gradient(115deg, rgba(4,29,19,.96), rgba(8,43,29,.82)), url('@/assets/fondo-clean.png') center / cover; }
+.empresa-hero { padding: clamp(4.5rem, 9vw, 8.5rem) 0; color: #fff; background: linear-gradient(115deg, rgba(4,29,19,.96), rgba(8,43,29,.82)), url('@/assets/fondo-clean.jpg') center / cover; }
 .empresa-hero__inner { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(320px, .65fr); align-items: end; gap: clamp(3rem, 8vw, 8rem); }
 .empresa-hero h1 { max-width: 800px; margin: .5rem 0 1rem; color: #fff; font-family: var(--font-heading); font-size: clamp(2.7rem, 6vw, 5.5rem); font-weight: 620; letter-spacing: -.035em; line-height: 1.02; }
 .empresa-hero__inner > div > p:last-of-type { max-width: 620px; color: rgba(255,255,255,.74); font-size: 1.08rem; }

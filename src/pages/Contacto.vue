@@ -22,14 +22,20 @@
           </button>
           <div class="direct-contact">
             <span>Atención directa</span>
-            <a href="tel:+51996665221">+51 996 665 221</a>
-            <a href="mailto:segurimaxperu1@gmail.com">segurimaxperu1@gmail.com</a>
+            <a :href="`tel:${business.phone}`">{{ business.displayPhone }}</a>
+            <a :href="`mailto:${business.email}`">{{ business.email }}</a>
+            <address>
+              <strong>{{ business.legalName }}</strong><br />
+              RUC {{ business.taxId }}<br />
+              {{ business.address.street }}, {{ business.address.city }} {{ business.address.postalCode }}
+            </address>
+            <a :href="business.mapsUrl">Ver ubicación en Google Maps</a>
           </div>
         </aside>
 
         <form class="request-form" @submit.prevent="sendWhatsApp">
           <header>
-            <span>Solicitud B2B</span>
+            <span>Cotización para empresas y particulares</span>
             <h2>Datos del requerimiento</h2>
             <p>Completa lo disponible. Los campos con * son necesarios para preparar el mensaje.</p>
           </header>
@@ -75,9 +81,8 @@
 <script setup lang="ts">
 import { reactive, ref } from 'vue'
 import { useQuoteCart } from '@/composables/useQuoteCart'
+import { business } from '@/data/business'
 
-const WHATSAPP_PHONE = '51996665221'
-const EMAIL_TO = 'segurimaxperu1@gmail.com'
 const { openCart } = useQuoteCart()
 const fileNames = ref<string[]>([])
 const formError = ref('')
@@ -115,13 +120,13 @@ function validate() {
 
 function sendWhatsApp() {
   if (!validate()) return
-  window.open(`https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(buildPlainText())}`, '_blank', 'noopener')
+  window.open(`https://wa.me/${business.phone.slice(1)}?text=${encodeURIComponent(buildPlainText())}`, '_blank', 'noopener')
 }
 
 function sendEmail() {
   if (!validate()) return
   const subject = `Requerimiento de abastecimiento — ${form.empresa || form.nombre}`
-  window.location.href = `mailto:${EMAIL_TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(buildPlainText())}`
+  window.location.href = `mailto:${business.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(buildPlainText())}`
 }
 </script>
 
@@ -140,6 +145,7 @@ function sendEmail() {
 .request-aside > button { min-height: 50px; display: inline-flex; align-items: center; gap: .6rem; margin-top: 1rem; padding: .7rem 1rem; border: 0; border-radius: 7px; color: var(--brand-ink); background: var(--brand-yellow); font-weight: 850; }
 .direct-contact { display: grid; gap: .35rem; margin-top: 2rem; padding-top: 1.3rem; border-top: 1px solid rgba(8,43,29,.14); }
 .direct-contact span { color: #78837c; font-size: .7rem; font-weight: 850; letter-spacing: .12em; text-transform: uppercase; }
+.direct-contact address { margin: .65rem 0 .2rem; font-style: normal; }
 .direct-contact a { color: var(--brand-ink); font-weight: 750; text-decoration: none; }
 .request-form { padding: clamp(1.25rem, 3vw, 2.3rem); border: 1px solid rgba(8,43,29,.12); border-radius: 14px; background: #fff; box-shadow: 0 24px 60px rgba(8,43,29,.08); }
 .request-form header { margin-bottom: 1.5rem; }

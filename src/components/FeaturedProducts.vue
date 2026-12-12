@@ -23,7 +23,7 @@
             <h3><RouterLink :to="`/productos/${getProductSlug(product)}`">{{ product.name }}</RouterLink></h3>
             <p>{{ product.excerpt }}</p>
             <div class="product-status">
-              <span><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Disponible</span>
+              <span>Precio a consultar</span>
             </div>
             <button class="add-quote" type="button" @click="addProduct(product)">
               <i class="fa-solid fa-plus" aria-hidden="true"></i>

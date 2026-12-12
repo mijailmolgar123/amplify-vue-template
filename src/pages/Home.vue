@@ -128,11 +128,11 @@ import hodelpeLogo from '@/assets/LOGOTIPO_DE_HOMOLOGADO_-_CORPORACION_HODELPE_S
 const { openCart, openManualRequest } = useQuoteCart()
 
 const solutions = [
-  { title: 'Seguridad industrial y EPP', subtitle: 'Protección personal para distintos riesgos.', icon: 'fa-solid fa-helmet-safety', to: { path: '/productos', query: { categoria: 'epps' } } },
-  { title: 'Ropa de trabajo', subtitle: 'Prendas industriales y alta visibilidad.', icon: 'fa-solid fa-shirt', to: { path: '/productos', query: { categoria: 'ropa-industrial' } } },
+  { title: 'Seguridad industrial y EPP', subtitle: 'Protección personal para distintos riesgos.', icon: 'fa-solid fa-helmet-safety', to: '/productos/categoria/epp' },
+  { title: 'Ropa de trabajo', subtitle: 'Prendas industriales y alta visibilidad.', icon: 'fa-solid fa-shirt', to: '/productos/categoria/ropa-industrial' },
   { title: 'Herramientas y equipos', subtitle: 'Búsqueda por marca, modelo o aplicación.', icon: 'fa-solid fa-screwdriver-wrench', to: '/soluciones#herramientas' },
-  { title: 'Limpieza y mantenimiento', subtitle: 'Insumos para continuidad operativa.', icon: 'fa-solid fa-broom', to: { path: '/productos', query: { categoria: 'kitchenette' } } },
-  { title: 'Protección colectiva', subtitle: 'Señalización y control de áreas.', icon: 'fa-solid fa-road-barrier', to: { path: '/productos', query: { categoria: 'epcs' } } },
+  { title: 'Limpieza y mantenimiento', subtitle: 'Insumos para continuidad operativa.', icon: 'fa-solid fa-broom', to: '/productos/categoria/manejo-de-residuos' },
+  { title: 'Protección colectiva', subtitle: 'Señalización y control de áreas.', icon: 'fa-solid fa-road-barrier', to: '/productos/categoria/proteccion-colectiva' },
   { title: 'Productos especiales', subtitle: 'Procura de referencias fuera de catálogo.', icon: 'fa-solid fa-magnifying-glass-plus', to: '/soluciones#especiales' },
 ]
 

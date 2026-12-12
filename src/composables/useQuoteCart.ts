@@ -1,4 +1,4 @@
-import { computed, ref, watch } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 
 export type QuoteProduct = {
   id: string | number
@@ -162,7 +162,7 @@ function buildQuoteText(contact: QuoteContact) {
 }
 
 export function useQuoteCart() {
-  initialize()
+  onMounted(initialize)
 
   return {
     items,

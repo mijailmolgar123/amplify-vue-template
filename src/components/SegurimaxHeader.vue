@@ -3,10 +3,10 @@
     <nav class="navbar navbar-dark">
       <div class="container header-inner">
         <a class="navbar-brand" href="/" @click.prevent="goTo('/')">
-          <img src="@/assets/logo-segurimax.png" alt="Segurimax Perú" class="logo" />
+          <img src="@/assets/logo-segurimax-web.png" alt="Segurimax Perú" class="logo" />
           <div class="brand-copy">
             <strong>Segurimax Perú</strong>
-            <small>Abastecimiento B2B</small>
+            <small>Venta mayorista y minorista</small>
           </div>
         </a>
 

@@ -6,12 +6,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "npm run seo:generate && run-p type-check build-only && npm run seo:prerender",
+    "build": "run-p type-check build-only && npm run seo:prerender",
     "preview": "vite preview",
-    "build-only": "vite build",
+    "build-only": "vite build --ssrManifest",
     "type-check": "vue-tsc --build --force",
-    "seo:generate": "node scripts/generate-sitemap.mjs",
-    "seo:prerender": "node scripts/prerender-seo.mjs",
+    "seo:prerender": "vite build --ssr src/entry-prerender.ts --outDir dist-ssr && node scripts/prerender-seo.mjs",
     "tw:init": "tailwindcss init -p"
   },
   "dependencies": {

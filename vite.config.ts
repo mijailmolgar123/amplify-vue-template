@@ -15,6 +15,7 @@ export default defineConfig({
     // reliable in production without depending on separate font URLs.
     assetsInlineLimit(filePath) {
       if (filePath.endsWith('.woff2')) return true
+      if (/\.(?:png|jpe?g|webp)$/i.test(filePath)) return false
       return undefined
     },
   },

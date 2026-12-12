@@ -12,6 +12,7 @@
       <div class="container product-layout">
         <figure class="product-visual">
           <img :src="product.image" :alt="product.name" />
+          <figcaption>Imagen referencial</figcaption>
         </figure>
 
         <div class="product-copy">
@@ -26,8 +27,16 @@
 
           <dl class="product-facts">
             <div>
-              <dt>Disponibilidad</dt>
-              <dd><i class="fa-solid fa-circle-check" aria-hidden="true"></i>{{ availabilityLabel }}</dd>
+              <dt>Precio</dt>
+              <dd>A consultar</dd>
+            </div>
+            <div v-if="product.model">
+              <dt>Modelo</dt>
+              <dd>{{ product.model }}</dd>
+            </div>
+            <div v-if="product.manufacturerPartNumber">
+              <dt>Número de parte</dt>
+              <dd>{{ product.manufacturerPartNumber }}</dd>
             </div>
             <div v-if="product.brand">
               <dt>Marca</dt>
@@ -39,6 +48,10 @@
             </div>
           </dl>
 
+          <p v-if="product.manufacturerUrl" class="manufacturer-reference">
+            <a :href="product.manufacturerUrl">Ver documentación del fabricante</a>
+          </p>
+
           <div class="product-actions">
             <button type="button" @click="addToQuote">
               <i class="fa-solid fa-plus" aria-hidden="true"></i>
@@ -46,7 +59,7 @@
             </button>
             <a :href="whatsAppUrl" target="_blank" rel="noopener noreferrer">
               <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-              Consultar disponibilidad
+              Consultar precio
             </a>
           </div>
 
@@ -99,7 +112,6 @@ const product = computed(() => catalogProducts.find((item) => getProductSlug(ite
 const categoryLabel = computed(() => product.value ? getCategory(product.value.category)?.label ?? 'Producto industrial' : '')
 const protectionLabel = computed(() => product.value ? getProtectionType(product.value.protectionTypes[0])?.label ?? '' : '')
 const classification = computed(() => [categoryLabel.value, protectionLabel.value].filter(Boolean).join(' · '))
-const availabilityLabel = computed(() => product.value?.availability === 'stock' ? 'Disponible' : 'Bajo pedido')
 const relatedProducts = computed(() => {
   if (!product.value) return []
   const primaryType = product.value.protectionTypes[0]
@@ -114,7 +126,7 @@ const relatedProducts = computed(() => {
   return [...sameProtection, ...fallbackCategory].slice(0, 3)
 })
 const whatsAppUrl = computed(() => {
-  const message = encodeURIComponent(`Hola Segurimax, deseo consultar disponibilidad y cotizar: ${product.value?.name ?? ''}${product.value?.sku ? ` (${product.value.sku})` : ''}.`)
+  const message = encodeURIComponent(`Hola Segurimax, deseo consultar el precio y cotizar: ${product.value?.name ?? ''}${product.value?.sku ? ` (${product.value.sku})` : ''}.`)
   return `https://wa.me/51996665221?text=${message}`
 })
 
@@ -141,6 +153,8 @@ function addToQuote() {
 .product-hero { padding: clamp(1.5rem, 4vw, 4rem) 0 clamp(4.5rem, 8vw, 7.5rem); background: linear-gradient(110deg, #eef3ed 0 48%, #fff 48%); }
 .product-layout { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(420px, .95fr); align-items: center; gap: clamp(3rem, 8vw, 8rem); }
 .product-visual { min-height: min(610px, 68vh); display: grid; place-items: center; margin: 0; padding: clamp(1.5rem, 4vw, 3.5rem); }
+.product-visual figcaption { align-self: end; margin-top: .75rem; font-size: .8rem; color: #657168; }
+.manufacturer-reference a { color: var(--brand-forest); font-weight: 750; }
 .product-visual img { width: 100%; height: 100%; max-height: 560px; object-fit: contain; filter: drop-shadow(0 28px 34px rgba(8,43,29,.13)); animation: product-enter .55s ease both; transition: transform .35s ease; }
 .product-visual:hover img { transform: scale(1.025); }
 .product-copy { max-width: 650px; padding: 2rem 0; animation: copy-enter .5s .08s ease both; }
@@ -150,12 +164,12 @@ function addToQuote() {
 .product-description { max-width: 620px; margin: 1.4rem 0; color: #5f6c64; font-size: clamp(1rem, 1.5vw, 1.16rem); line-height: 1.7; }
 .product-tags { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1.8rem; padding: 0; list-style: none; }
 .product-tags li { padding: .45rem .65rem; border-radius: 5px; color: #526057; background: var(--brand-sage); font-size: .75rem; }
-.product-facts { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0 0 2rem; border-top: 1px solid rgba(8,43,29,.13); border-bottom: 1px solid rgba(8,43,29,.13); }
+.product-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0 0 2rem; border-top: 1px solid rgba(8,43,29,.13); border-bottom: 1px solid rgba(8,43,29,.13); }
 .product-facts div { min-width: 0; padding: 1rem .9rem 1rem 0; }
-.product-facts div + div { padding-left: .9rem; border-left: 1px solid rgba(8,43,29,.13); }
+.product-facts div:nth-child(even) { padding-left: .9rem; border-left: 1px solid rgba(8,43,29,.13); }
+.product-facts div:nth-child(n + 3) { border-top: 1px solid rgba(8,43,29,.13); }
 .product-facts dt { margin-bottom: .3rem; color: #7b867f; font-size: .68rem; font-weight: 800; text-transform: uppercase; }
 .product-facts dd { margin: 0; overflow-wrap: anywhere; color: var(--brand-ink); font-size: .85rem; font-weight: 850; }
-.product-facts dd i { margin-right: .4rem; color: var(--brand-green); }
 .product-actions { display: flex; align-items: center; gap: 1rem; }
 .product-actions button, .product-actions a { min-height: 54px; display: inline-flex; align-items: center; justify-content: center; gap: .65rem; padding: .85rem 1.25rem; border-radius: 8px; font-size: .85rem; font-weight: 900; text-decoration: none; }
 .product-actions button { border: 0; color: var(--brand-ink); background: var(--brand-yellow); }
@@ -185,7 +199,7 @@ function addToQuote() {
 @media (max-width: 575.98px) {
   .product-visual { min-height: 320px; padding: 1rem; }
   .product-facts { grid-template-columns: 1fr; }
-  .product-facts div + div { padding-left: 0; border-top: 1px solid rgba(8,43,29,.13); border-left: 0; }
+  .product-facts div:nth-child(n + 2) { padding-left: 0; border-top: 1px solid rgba(8,43,29,.13); border-left: 0; }
   .product-actions { align-items: stretch; flex-direction: column; }
   .related-heading { align-items: flex-start; flex-direction: column; }
   .related-product { grid-template-columns: 82px 1fr auto; gap: .8rem; }

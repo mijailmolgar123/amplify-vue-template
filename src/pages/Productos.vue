@@ -3,8 +3,9 @@
     <section class="productos-hero">
       <div class="container productos-hero__inner">
         <p class="eyebrow">CATÁLOGO REFERENCIAL + PROCURA</p>
-        <h1>Productos y soluciones para tu operación.</h1>
-        <p>Explora referencias disponibles o bajo pedido. Si no está publicado, envíanos la descripción, código o ficha técnica y lo gestionamos.</p>
+        <h1>{{ section?.label ?? 'Catálogo de EPP y productos industriales' }}</h1>
+        <p v-if="section">{{ section.intro }}</p>
+        <p v-else>Consulta precios por unidad o por volumen. Si buscas una referencia fuera del catálogo, comparte la descripción, el código o la ficha técnica.</p>
         <div class="productos-hero__actions">
           <a href="#buscador">Buscar en el catálogo</a>
           <button type="button" @click="openManualRequest()">Enviar lista o requerimiento</button>
@@ -26,6 +27,10 @@
 
     <section class="productos-controls" id="buscador">
       <div class="container">
+        <nav class="catalog-sections" aria-label="Categorías del catálogo">
+          <RouterLink to="/productos">Todo el catálogo</RouterLink>
+          <RouterLink v-for="item in catalogSections" :key="item.id" :to="item.path">{{ item.shortLabel }}</RouterLink>
+        </nav>
         <div class="filters-card">
           <label class="filter-field filter-field--search">
             <span>Buscar producto</span>
@@ -39,7 +44,7 @@
             </span>
           </label>
 
-          <label class="filter-field">
+          <label v-if="!section" class="filter-field">
             <span>Categoría</span>
             <select v-model="selectedCategory">
               <option v-for="category in categoryFilters" :key="category.id" :value="category.id">
@@ -64,15 +69,6 @@
               <option v-for="brand in catalogBrandFilters" :key="brand.id" :value="brand.id">
                 {{ brand.name }}
               </option>
-            </select>
-          </label>
-
-          <label class="filter-field">
-            <span>Disponibilidad</span>
-            <select v-model="availabilityFilter">
-              <option value="all">Todas</option>
-              <option value="stock">Disponible</option>
-              <option value="preorder">Bajo pedido</option>
             </select>
           </label>
 
@@ -115,12 +111,8 @@
               <ul class="product-features" aria-label="Características">
                 <li v-for="tag in product.tags" :key="tag">{{ tag }}</li>
               </ul>
-              <div class="product-meta">
-                <span class="availability" :class="`state-${product.availability}`">
-                  <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
-                  {{ product.availability === 'stock' ? 'Disponible' : 'Bajo pedido' }}
-                </span>
-                <span v-if="product.brand" class="product-brand">{{ product.brand }}</span>
+              <div v-if="product.brand" class="product-meta">
+                <span class="product-brand">{{ product.brand }}</span>
               </div>
             </div>
             <button class="add-product" type="button" @click="addProductToQuote(product)">
@@ -136,7 +128,7 @@
           <p>Podemos buscarlo aunque no esté publicado. Envíanos el término, código o descripción que usaste.</p>
           <div class="empty-actions">
             <button type="button" @click="openManualRequest(searchQuery)">Solicitar este producto</button>
-            <button type="button" class="empty-secondary" @click="resetFilters">Ver todo el catálogo</button>
+            <button type="button" class="empty-secondary" @click="resetFilters">Limpiar filtros</button>
           </div>
         </div>
       </div>
@@ -145,7 +137,7 @@
     <section class="productos-cta">
       <div class="container productos-cta__inner">
         <div>
-          <p class="eyebrow">DISPONIBLE, BAJO PEDIDO O ESPECIAL</p>
+          <p class="eyebrow">COTIZACIONES</p>
           <h2>Una sola atención para todo tu requerimiento.</h2>
         </div>
         <div class="productos-cta__actions">
@@ -169,9 +161,11 @@ import {
   protectionTypes,
   type CatalogProduct,
 } from '@/data/catalog'
+import { catalogSections } from '@/data/catalogSections'
 import { useQuoteCart } from '@/composables/useQuoteCart'
 import { getProductSlug } from '@/utils/productSlug'
 
+const { section } = defineProps<{ section?: (typeof catalogSections)[number] }>()
 const route = useRoute()
 const { addItem, openCart, openManualRequest } = useQuoteCart()
 
@@ -180,7 +174,6 @@ const selectedCategory = ref('all')
 const selectedProtectionType = ref('all')
 const selectedBrand = ref('all')
 const sortMode = ref<'featured' | 'name'>('featured')
-const availabilityFilter = ref<'all' | 'stock' | 'preorder'>('all')
 
 const categoryFilters = computed(() => [
   { id: 'all', label: 'Todas las categorías' },
@@ -197,13 +190,13 @@ const protectionTypeFilters = computed(() => [
 ])
 
 watch(
-  () => route.query,
-  (query) => {
+  () => [route.query, section?.id] as const,
+  ([query, sectionId]) => {
     const category = typeof query.categoria === 'string' ? query.categoria : 'all'
     const type = typeof query.tipo === 'string' ? query.tipo : 'all'
     const brand = typeof query.marca === 'string' ? query.marca : 'all'
 
-    selectedCategory.value = catalogCategories.some((item) => item.id === category) ? category : 'all'
+    selectedCategory.value = sectionId ?? (catalogCategories.some((item) => item.id === category) ? category : 'all')
     selectedProtectionType.value = protectionTypes.some((item) => item.id === type) ? type : 'all'
     selectedBrand.value = catalogBrandFilters.some((item) => item.id === brand) ? brand : 'all'
   },
@@ -218,9 +211,8 @@ const filteredProducts = computed(() => {
       const matchesCategory = selectedCategory.value === 'all' || product.category === selectedCategory.value
       const matchesType = selectedProtectionType.value === 'all' || product.protectionTypes.includes(selectedProtectionType.value as never)
       const matchesBrand = selectedBrand.value === 'all' || product.brandSlug === selectedBrand.value
-      const matchesAvailability = availabilityFilter.value === 'all' || product.availability === availabilityFilter.value
-      const haystack = [product.sku ?? '', product.name, product.excerpt, product.brand ?? '', ...product.tags].join(' ').toLocaleLowerCase('es')
-      return matchesCategory && matchesType && matchesBrand && matchesAvailability && (!query || haystack.includes(query))
+      const haystack = [product.name, product.sku, product.model, product.manufacturerPartNumber, product.excerpt, product.brand, ...product.tags].join(' ').toLocaleLowerCase('es')
+      return matchesCategory && matchesType && matchesBrand && (!query || haystack.includes(query))
     })
     .sort((a, b) => {
       if (sortMode.value === 'name') return a.name.localeCompare(b.name, 'es')
@@ -238,7 +230,7 @@ const activeFiltersLabel = computed(() => {
 })
 
 const resultsTitle = computed(() => {
-  if (selectedProtectionType.value !== 'all') return getProtectionType(selectedProtectionType.value)?.label ?? 'Productos disponibles'
+  if (selectedProtectionType.value !== 'all') return getProtectionType(selectedProtectionType.value)?.label ?? 'Referencias del catálogo'
   if (selectedBrand.value !== 'all') return `Productos ${catalogBrandFilters.find((brand) => brand.id === selectedBrand.value)?.name ?? ''}`
   return 'Catálogo referencial'
 })
@@ -273,10 +265,9 @@ function getProductClassification(product: CatalogProduct) {
 
 function resetFilters() {
   searchQuery.value = ''
-  selectedCategory.value = 'all'
+  selectedCategory.value = section?.id ?? 'all'
   selectedProtectionType.value = 'all'
   selectedBrand.value = 'all'
-  availabilityFilter.value = 'all'
   sortMode.value = 'featured'
 }
 
@@ -293,6 +284,10 @@ function addProductToQuote(product: CatalogProduct) {
 </script>
 
 <style scoped>
+.catalog-sections { display: flex; flex-wrap: wrap; gap: .55rem; margin-bottom: 1rem; }
+.catalog-sections a { padding: .35rem .65rem; border: 1px solid currentColor; border-radius: 6px; color: var(--brand-forest); font-size: .85rem; text-decoration: none; }
+.catalog-sections a:hover, .catalog-sections .router-link-exact-active { background: var(--brand-forest); color: #fff; }
+
 .page-productos { color: var(--brand-ink); background: var(--brand-ivory); }
 .productos-hero { position: relative; overflow: hidden; padding: clamp(3.5rem, 7vw, 6.5rem) 0; color: #fff; background: var(--brand-forest-deep); }
 .productos-hero__inner { position: relative; z-index: 1; }
@@ -312,7 +307,7 @@ function addProductToQuote(product: CatalogProduct) {
 .special-request button { min-height: 44px; padding: .65rem .9rem; border: 1px solid rgba(255,255,255,.4); border-radius: 7px; color: #fff; background: transparent; font-weight: 850; white-space: nowrap; }
 .special-request button:hover { color: var(--brand-ink); background: var(--brand-yellow); border-color: var(--brand-yellow); }
 .productos-controls { position: relative; z-index: 3; padding-top: 1.5rem; }
-.filters-card { display: grid; grid-template-columns: minmax(230px, 2fr) repeat(5, minmax(128px, 1fr)); gap: .8rem; padding: 1.15rem; border: 1px solid rgba(8,43,29,.1); border-radius: 12px; background: #fff; box-shadow: 0 18px 50px rgba(8,43,29,.1); }
+.filters-card { display: grid; grid-template-columns: minmax(230px, 2fr) repeat(4, minmax(128px, 1fr)); gap: .8rem; padding: 1.15rem; border: 1px solid rgba(8,43,29,.1); border-radius: 12px; background: #fff; box-shadow: 0 18px 50px rgba(8,43,29,.1); }
 .filter-field { display: grid; align-content: end; gap: .45rem; min-width: 0; }
 .filter-field > span:first-child { color: #66736b; font-size: .72rem; font-weight: 800; }
 .filter-field select, .filter-field input { width: 100%; min-height: 46px; border: 1px solid #d8dfda; border-radius: 8px; color: var(--brand-ink); background: #fff; font: inherit; }
@@ -344,7 +339,6 @@ function addProductToQuote(product: CatalogProduct) {
 .product-features { display: flex; flex-wrap: wrap; gap: .4rem; margin: auto 0 1rem; padding: 0; list-style: none; }
 .product-features li { padding: .3rem .45rem; border-radius: 5px; color: #536058; background: #f2f5f2; font-size: .7rem; }
 .product-meta { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-top: .8rem; border-top: 1px solid rgba(8,43,29,.08); }
-.availability { display: inline-flex; align-items: center; gap: .4rem; color: var(--brand-green); font-size: .78rem; font-weight: 800; }
 .product-brand { color: #77827b; font-size: .73rem; font-weight: 800; }
 .add-product { min-height: 50px; margin: 0 1.3rem 1.3rem; border: 0; border-radius: 8px; color: var(--brand-ink); background: var(--brand-yellow); font-weight: 900; transition: background .2s ease, transform .2s ease; }
 .add-product:hover { background: #e8b92e; transform: translateY(-1px); }

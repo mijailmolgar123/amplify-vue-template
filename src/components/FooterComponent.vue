@@ -2,10 +2,11 @@
   <footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-brand">
-        <img src="@/assets/logo-segurimax.png" alt="Segurimax Perú" />
+        <img src="@/assets/logo-segurimax-web.png" alt="Segurimax Perú" />
         <div>
           <strong>Segurimax Perú</strong>
-          <p>Abastecimiento B2B especializado en seguridad industrial, equipamiento e insumos para operaciones.</p>
+          <p>Venta al por mayor y menor de equipos de protección personal, ropa de trabajo, calzado e insumos industriales.</p>
+          <p>{{ business.legalName }} · RUC {{ business.taxId }}</p>
         </div>
       </div>
 
@@ -26,19 +27,22 @@
 
       <div class="footer-contact">
         <h2>Ventas</h2>
-        <a href="tel:+51996665221"><i class="fa-solid fa-phone" aria-hidden="true"></i> +51 996 665 221</a>
-        <a href="mailto:segurimaxperu1@gmail.com"><i class="fa-regular fa-envelope" aria-hidden="true"></i> segurimaxperu1@gmail.com</a>
-        <a href="https://wa.me/51996665221" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp ventas</a>
+        <a :href="`tel:${business.phone}`"><i class="fa-solid fa-phone" aria-hidden="true"></i> {{ business.displayPhone }}</a>
+        <a :href="`mailto:${business.email}`"><i class="fa-regular fa-envelope" aria-hidden="true"></i> {{ business.email }}</a>
+        <a :href="`https://wa.me/${business.phone.slice(1)}`" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp ventas</a>
+        <a :href="business.mapsUrl"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> {{ business.address.street }}, {{ business.address.city }}</a>
       </div>
     </div>
     <div class="container footer-bottom">
-      <span>© {{ currentYear }} Segurimax Perú</span>
+      <span data-allow-mismatch="text">© {{ currentYear }} Segurimax Perú</span>
       <span>Requerimientos industriales, gestionados en una sola atención.</span>
     </div>
   </footer>
 </template>
 
 <script setup lang="ts">
+import { business } from '@/data/business'
+
 const currentYear = new Date().getFullYear()
 </script>
 

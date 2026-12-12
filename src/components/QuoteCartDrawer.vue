@@ -1,11 +1,11 @@
 <template>
-  <Teleport to="body">
+  <Teleport to="#quote-overlays">
     <Transition name="quote-fade">
       <div v-if="isOpen" class="quote-overlay" @click.self="closeCart">
         <aside ref="drawer" class="quote-drawer" role="dialog" aria-modal="true" aria-labelledby="quote-title" tabindex="-1">
           <header class="quote-header">
             <div>
-              <p class="quote-eyebrow">ABASTECIMIENTO B2B</p>
+              <p class="quote-eyebrow">COTIZACIÓN</p>
               <h2 id="quote-title">Mi requerimiento</h2>
               <p>{{ items.length }} {{ items.length === 1 ? 'partida' : 'partidas' }} · {{ itemCount }} {{ itemCount === 1 ? 'unidad' : 'unidades' }}</p>
             </div>

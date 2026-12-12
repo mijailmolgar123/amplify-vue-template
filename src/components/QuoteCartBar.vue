@@ -1,5 +1,5 @@
 <template>
-  <Teleport to="body">
+  <Teleport to="#quote-overlays">
     <Transition name="quote-bar">
       <button
         v-if="itemCount > 0"
@@ -40,7 +40,9 @@ const summary = computed(() => {
 
 watch(
   itemCount,
-  (count) => document.body.classList.toggle('cart-has-items', count > 0),
+  (count) => {
+    if (!import.meta.env.SSR) document.body.classList.toggle('cart-has-items', count > 0)
+  },
   { immediate: true },
 )
 
